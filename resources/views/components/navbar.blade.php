@@ -1,28 +1,70 @@
-<!-- Navbar Glassmorphism Bubble (no white bg saat scroll) -->
-<nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="navbar-bubble mt-4 md:mt-6 rounded-full border shadow-2xl shadow-gray-800/30">
-            <div class="flex items-center justify-between h-14 md:h-16 px-6 md:px-10">
-                <!-- Logo -->
-                <div class="flex items-center gap-3">
-                    <img src="/assets/logo.png" alt="NEXERA Logo" class="w-9 h-9 object-contain" loading="lazy" />
-                    <span class="font-bold text-xl tracking-tight bg-gradient-to-r from-gray-300 to-gray-100 bg-clip-text text-transparent">NEXERA</span>
-                </div>
+<header class="fixed top-0 left-0 right-0 z-50" data-navbar>
+    <div class="container-nexera">
+        <div class="navbar-shell" data-navbar-shell>
+            <div class="flex h-14 items-center justify-between gap-4 px-4 md:h-16 md:px-6">
+                <a href="#" class="flex items-center gap-2.5 shrink-0" aria-label="NEXERA home">
+                    <img src="/assets/logo.png" alt="" class="h-8 w-8 object-contain" width="32" height="32" />
+                    <span class="text-lg font-semibold tracking-tight text-zinc-100" style="font-family: var(--font-display)">NEXERA</span>
+                </a>
 
-                <!-- Menu Desktop -->
-                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-200">
-                    <a href="#services" class="hover:text-gray-300 transition-colors">Services</a>
-                    <a href="#projects" class="hover:text-gray-300 transition-colors">Projects</a>
-                    <a href="#testimonials" class="hover:text-gray-300 transition-colors">Testimonials</a>
-                    <a href="#contact" class="hover:text-gray-300 transition-colors">Contact</a>
-                </div>
+                <nav class="hidden items-center gap-8 md:flex" aria-label="Main">
+                    <a href="#features" class="nav-link" data-nav-link>About</a>
+                    <a href="#services" class="nav-link" data-nav-link>Services</a>
+                    <a href="#projects" class="nav-link" data-nav-link>Projects</a>
+                    <a href="#testimonials" class="nav-link" data-nav-link>Testimonials</a>
+                    <a href="#contact" class="nav-link" data-nav-link>Contact</a>
+                </nav>
 
-                <!-- CTA Button -->
-                <button class="px-6 py-2.5 bg-gradient-to-r from-gray-600 to-gray-700 hover:from-gray-500 hover:to-gray-600 text-white rounded-full font-semibold text-sm shadow-lg shadow-gray-800/30 transform hover:scale-105 transition-all">
-                    Get in Touch
-                </button>
+                <div class="flex items-center gap-2">
+                    <a href="#contact" class="btn-primary hidden sm:inline-flex text-sm !py-2.5 !px-5">
+                        Get in Touch
+                    </a>
+                    <button
+                        type="button"
+                        class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-zinc-300 transition-colors hover:border-violet-400/30 hover:text-white md:hidden"
+                        data-mobile-toggle
+                        aria-expanded="false"
+                        aria-controls="mobile-nav-drawer"
+                        aria-label="Buka menu"
+                    >
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h16"/>
+                        </svg>
+                    </button>
+                </div>
             </div>
         </div>
     </div>
-</nav>
 
+    <div class="mobile-nav-backdrop md:hidden" data-mobile-backdrop aria-hidden="true"></div>
+
+    <div
+        id="mobile-nav-drawer"
+        class="mobile-nav-drawer md:hidden"
+        data-mobile-drawer
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu navigasi"
+    >
+        <button
+            type="button"
+            class="absolute right-6 top-8 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-zinc-400 hover:text-white"
+            data-mobile-close
+            aria-label="Tutup menu"
+        >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
+
+        <nav class="flex flex-col" aria-label="Mobile">
+            <a href="#features" class="mobile-nav-link" data-nav-link>About</a>
+            <a href="#services" class="mobile-nav-link" data-nav-link>Services</a>
+            <a href="#projects" class="mobile-nav-link" data-nav-link>Projects</a>
+            <a href="#testimonials" class="mobile-nav-link" data-nav-link>Testimonials</a>
+            <a href="#contact" class="mobile-nav-link" data-nav-link>Contact</a>
+        </nav>
+
+        <a href="#contact" class="btn-primary mt-auto w-full text-center">Get in Touch</a>
+    </div>
+</header>

@@ -1,70 +1,49 @@
-<!-- Featured Projects Section -->
-<section id="projects" class="py-20 px-4 md:px-8 bg-gray-50 dark:bg-[#1a1a1a]" data-aos="fade-up">
-    <div class="max-w-6xl mx-auto">
-        <div class="text-center mb-16 animate-in" data-animate data-aos="fade-up" data-aos-delay="100">
-            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">Featured Projects</h2>
-            <p class="text-gray-600 dark:text-gray-400 text-base sm:text-lg">
-                Explore our portfolio of successful projects across various industries and disciplines.
+<section id="projects" class="section-pad bg-surface-muted">
+    <div class="container-nexera">
+        <div class="mx-auto max-w-2xl text-center" data-reveal>
+            <span class="section-label">Portfolio</span>
+            <h2 class="section-title">Proyek pilihan kami</h2>
+            <p class="section-desc mx-auto">
+                Cuplikan kolaborasi dengan klien di berbagai industri—dari fintech hingga hospitality.
             </p>
         </div>
 
-        <div class="flex flex-wrap justify-center gap-3 md:gap-4 mb-12 animate-in" data-animate data-aos="fade-up" data-aos-delay="200" id="project-filters">
-            <button class="px-4 md:px-6 py-2 bg-gray-600 text-white rounded hover:bg-gray-700 transition text-sm md:text-base hover-scale active" data-filter="all">All</button>
-            <button class="px-4 md:px-6 py-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-100 dark:hover:bg-gray-800 transition text-sm md:text-base hover-scale" data-filter="ux-design">UX Design</button>
-            <button class="px-4 md:px-6 py-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-100 dark:hover:bg-gray-800 transition text-sm md:text-base hover-scale" data-filter="web">Web</button>
-            <button class="px-4 md:px-6 py-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-100 dark:hover:bg-gray-800 transition text-sm md:text-base hover-scale" data-filter="branding">Branding</button>
-            <button class="px-4 md:px-6 py-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-100 dark:hover:bg-gray-800 transition text-sm md:text-base hover-scale" data-filter="all">View More</button>
+        <div class="mt-10 flex flex-wrap justify-center gap-2" id="project-filters" data-reveal>
+            <button type="button" class="btn-filter is-active" data-filter="all">Semua</button>
+            <button type="button" class="btn-filter" data-filter="ux-design">UX Design</button>
+            <button type="button" class="btn-filter" data-filter="web">Web</button>
+            <button type="button" class="btn-filter" data-filter="branding">Branding</button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-            <div class="group cursor-pointer animate-in project-card" data-category="web" data-animate data-aos="zoom-in" data-aos-delay="100" style="animation-delay: 0.1s">
-                <div class="bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl overflow-hidden h-64 md:h-80 flex items-center justify-center mb-4 hover-lift">
-                    <img src="https://images.unsplash.com/photo-1512941691920-25bda36dc643?w=500&h=400&fit=crop" alt="Mobile Banking App" class="w-full h-full object-cover" loading="lazy">
-                </div>
-                <h3 class="text-lg md:text-xl font-bold mb-2 group-hover:text-gray-400 transition">Mobile Banking App</h3>
-                <p class="text-gray-600 dark:text-gray-400 text-sm">Fintech Innovation</p>
-            </div>
+        <p id="project-filter-status" class="sr-only" aria-live="polite">Menampilkan 6 proyek</p>
 
-            <div class="group cursor-pointer animate-in project-card" data-category="web" data-animate data-aos="zoom-in" data-aos-delay="200" style="animation-delay: 0.2s">
-                <div class="bg-gradient-to-br from-red-500 to-pink-600 rounded-xl overflow-hidden h-64 md:h-80 flex items-center justify-center mb-4 hover-lift">
-                    <img src="https://images.unsplash.com/photo-1611532736579-6b16e2b50449?w=500&h=400&fit=crop" alt="E-Commerce Platform" class="w-full h-full object-cover" loading="lazy">
+        <div class="relative mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" id="project-grid">
+            @foreach([
+                ['web', 'Mobile Banking App', 'Fintech', 'https://images.unsplash.com/photo-1512941691920-25bda36dc643?w=600&h=480&fit=crop&q=80'],
+                ['web', 'E-Commerce Platform', 'Retail', 'https://images.unsplash.com/photo-1611532736579-6b16e2b50449?w=600&h=480&fit=crop&q=80'],
+                ['branding', 'Luxury Hotel Branding', 'Hospitality', 'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=600&h=480&fit=crop&q=80'],
+                ['ux-design', 'Restaurant Redesign', 'F&B', 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=480&fit=crop&q=80'],
+                ['branding', 'Social Campaign', 'Marketing', 'https://images.unsplash.com/photo-1516534775068-bb6c3f1b912d?w=600&h=480&fit=crop&q=80'],
+                ['web', 'E-Commerce Store', 'Online retail', 'https://images.unsplash.com/photo-1633356122544-f134324ef6db?w=600&h=480&fit=crop&q=80'],
+            ] as [$cat, $title, $tag, $img])
+            <article class="project-card group" data-category="{{ $cat }}" data-reveal>
+                <div class="project-thumb aspect-[4/3]">
+                    <img src="{{ $img }}" alt="{{ $title }}" loading="lazy" width="600" height="480" />
+                    <div class="project-overlay">
+                        <span class="project-cta">
+                            Lihat studi kasus
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </span>
+                    </div>
                 </div>
-                <h3 class="text-lg md:text-xl font-bold mb-2 group-hover:text-gray-400 transition">E-Commerce Platform</h3>
-                <p class="text-gray-600 dark:text-gray-400 text-sm">Retail Solutions</p>
-            </div>
-
-            <div class="group cursor-pointer animate-in project-card" data-category="branding" data-animate data-aos="zoom-in" data-aos-delay="300" style="animation-delay: 0.3s">
-                <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl overflow-hidden h-64 md:h-80 flex items-center justify-center mb-4 hover-lift">
-                    <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=500&h=400&fit=crop" alt="Luxury Hotel Branding" class="w-full h-full object-cover" loading="lazy">
+                <div class="mt-4">
+                    <p class="text-xs font-medium uppercase tracking-wider text-violet-400/80">{{ $tag }}</p>
+                    <h3 class="mt-1 text-lg font-semibold text-zinc-100 transition-colors group-hover:text-violet-100">{{ $title }}</h3>
                 </div>
-                <h3 class="text-lg md:text-xl font-bold mb-2 group-hover:text-gray-400 transition">Luxury Hotel Branding</h3>
-                <p class="text-gray-600 dark:text-gray-400 text-sm">Brand Identity</p>
-            </div>
-
-            <div class="group cursor-pointer animate-in project-card" data-category="ux-design" data-animate data-aos="zoom-in" data-aos-delay="400" style="animation-delay: 0.4s">
-                <div class="bg-gradient-to-br from-orange-500 to-yellow-600 rounded-xl overflow-hidden h-64 md:h-80 flex items-center justify-center mb-4 hover-lift">
-                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=500&h=400&fit=crop" alt="Restaurant Chain Redesign" class="w-full h-full object-cover" loading="lazy">
-                </div>
-                <h3 class="text-lg md:text-xl font-bold mb-2 group-hover:text-gray-400 transition">Restaurant Chain Redesign</h3>
-                <p class="text-gray-600 dark:text-gray-400 text-sm">Hospitality</p>
-            </div>
-
-            <div class="group cursor-pointer animate-in project-card" data-category="branding" data-animate data-aos="zoom-in" data-aos-delay="500" style="animation-delay: 0.5s">
-                <div class="bg-gradient-to-br from-pink-500 to-red-600 rounded-xl overflow-hidden h-64 md:h-80 flex items-center justify-center mb-4 hover-lift">
-                    <img src="https://images.unsplash.com/photo-1516534775068-bb6c3f1b912d?w=500&h=400&fit=crop" alt="Social Media Campaign" class="w-full h-full object-cover" loading="lazy">
-                </div>
-                <h3 class="text-lg md:text-xl font-bold mb-2 group-hover:text-gray-400 transition">Social Media Campaign</h3>
-                <p class="text-gray-600 dark:text-gray-400 text-sm">Digital Marketing</p>
-            </div>
-
-            <div class="group cursor-pointer animate-in project-card" data-category="web" data-animate data-aos="zoom-in" data-aos-delay="600" style="animation-delay: 0.6s">
-                <div class="bg-gradient-to-br from-indigo-500 to-blue-600 rounded-xl overflow-hidden h-64 md:h-80 flex items-center justify-center mb-4 hover-lift">
-                    <img src="https://images.unsplash.com/photo-1633356122544-f134324ef6db?w=500&h=400&fit=crop" alt="E-Commerce Store" class="w-full h-full object-cover" loading="lazy">
-                </div>
-                <h3 class="text-lg md:text-xl font-bold mb-2 group-hover:text-gray-400 transition">E-Commerce Store</h3>
-                <p class="text-gray-600 dark:text-gray-400 text-sm">Online Retail</p>
-            </div>
+            </article>
+            @endforeach
         </div>
     </div>
 </section>
-
